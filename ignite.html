@@ -1,0 +1,632 @@
+<!DOCTYPE html >
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE SERIES</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CSS (corrected version) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Bootstrap Icons CSS (corrected URL) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: white;
+            color: black;
+        }
+        /* General Styling */
+        .navbar-custom {
+            border-bottom: 1px solid #ddd;
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-link {
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            color: black !important;
+        }
+        .nav-link:hover {
+            color: #555 !important;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .icon-link {
+            font-size: 18px;
+            margin-left: 15px;
+            color: black;
+        }
+        .icon-link:hover {
+            color: #555;
+        }
+        .product-card {
+            width: 100%;
+            max-width: 300px;
+            margin: auto;
+            position: relative; /* For positioning the button */
+        }
+        .product-image {
+            height: 400px;
+            object-fit: cover;
+            width: 100%; /* Ensure image scales responsively */
+        }
+        /* Buy Now Button Styling */
+        .buy-now-btn {
+            position: absolute;
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Offset by half its size */
+            background-color: #000;
+            color: #fff;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.3s ease; /* Smooth fade-in */
+            z-index: 1; /* Ensure button is above the image */
+        }
+        .product-card:hover .buy-now-btn {
+            opacity: 1; /* Visible on hover */
+        }
+        /* Footer Styling */
+        footer {
+            background-color: #212121; /* Slightly lighter dark shade */
+            margin-top: 0; /* No gap above footer */
+        }
+        footer h5 {
+            font-size: 16px;
+        }
+        footer .small {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        footer ul li {
+            margin-bottom: 8px;
+        }
+        footer .input-group {
+            max-width: 300px;
+        }
+        footer .btn-outline-light {
+            padding: 0.375rem 1rem;
+        }
+        footer a:hover {
+            color: #bbb !important; /* Hover effect for links */
+        }
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            footer .col-lg-4,
+            footer .col-lg-2 {
+                margin-bottom: 20px;
+            }
+            footer .input-group {
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            footer .col-md-6,
+            footer .col-md-3 {
+                text-align: center;
+            }
+            footer .d-flex {
+                justify-content: center;
+            }
+            footer ul {
+                padding-left: 0;
+            }
+        }
+        @media (max-width: 576px) {
+            footer .col-6 {
+                width: 100%;
+                text-align: center;
+            }
+            footer .input-group {
+                flex-direction: column;
+            }
+            footer .input-group input {
+                margin-bottom: 10px;
+                border-radius: 4px !important;
+                width: 100% !important;
+            }
+            footer .input-group button {
+                width: 100%;
+                border-radius: 4px;
+            }
+            /* #btns section adjustments from last code */
+            .form-select {
+                margin-left: 40px;
+                width: 60% !important;
+            }
+            #btns h1 {
+                margin-left: 40px !important;
+            }
+            #filt span {
+                display: none;
+            }
+            #filt {
+                height: 40px;
+                margin-left: 40px;
+            }
+        }
+        @media (max-width: 400px) {
+            /* #btns section adjustments from last code */
+            #btns h1 {
+                margin-left: 30px;
+                font-size: 20px;
+            }
+            #filt {
+                height: 40px;
+                width: 18%;
+            }
+            #filt span {
+                display: none;
+            }
+            .form-select {
+                width: 60% !important;
+                margin-left: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white navbar-custom">
+        <div class="container">
+            <a class="navbar-brand logo" href="index.html" target="_blank">
+                <img src="https://pronk.in/cdn/shop/files/PRONK_round_black_a8d4f0e0-c7c8-47b6-a540-75385c8021b0.png?v=1735824101&width=100" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="men.html">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="women.html" target="_blank">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Oversized</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Premium Oversized T-Shirt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ignite.html">Ignite Series</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Store Credits</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="profile.html" target="_blank" class="icon-link"><i class="bi bi-person"></i></a>
+                    <a href="#" class="icon-link"><i class="bi bi-search"></i></a>
+                    <a href="addtocart.html" class="icon-link"><i class="bi bi-bag"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Single Container for All Products -->
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4" id="btns">
+            <button class="btn btn-outline-secondary d-flex align-items-center" id="filt">
+                <i class="fas fa-sliders-h me-2"></i> <span>Filter</span>
+            </button>
+            <h1 class="h4">IGNITE SERIES</h1>
+            <div class="d-flex align-items-center">
+                <select class="form-select">
+                    <option>Date, new to old</option>
+                    <option>Date, old to new</option>
+                    <option>Price, low to high</option>
+                    <option>Price, high to low</option>
+                </select>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <!-- Row 1 -->
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/335a.jpg" class="product-image img-fluid" alt="Ignite Men Graphic Oversized Printed T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Ignite Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,999</span>
+                            <span class="text-danger ms-2">₹1,499</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/370a.jpg" class="product-image img-fluid" alt="Street Beast Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Street Beast Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/407_e4378d99-8bfc-4725-a289-44fea5498734.jpg" class="product-image img-fluid" alt="Street Beast Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Street Beast Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/365_1d0aece6-d9a2-43c3-a6a6-51ed34bd51ca.jpg" class="product-image img-fluid" alt="Street Titans Men Graphic Oversized Printed T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Street Titans Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,999</span>
+                            <span class="text-danger ms-2">₹1,499</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 2 -->
+            <div class="col">   
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/325a.jpg" class="product-image img-fluid" alt="Gear up Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Gear up Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,599</span>
+                            <span class="text-danger ms-2">₹799</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/355a.jpg" class="product-image img-fluid" alt="Retro sport Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Retro sport Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,599</span>
+                            <span class="text-danger ms-2">₹799</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/345_01173e34-6ce1-4264-8c79-aaafe2b057b8.jpg" class="product-image img-fluid" alt="Overdrive GT Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Overdrive GT Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/320_af3f662c-84d2-4f35-ae55-2a97c7d21634.jpg" class="product-image img-fluid" alt="Drift Men Graphic Oversized Printed T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Drift Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 3 -->
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/330a.jpg" class="product-image img-fluid" alt="Gear up Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Gear up Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,599</span>
+                            <span class="text-danger ms-2">₹799</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/340a.jpg" class="product-image img-fluid" alt="Ignite Men Graphic Oversized Printed T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Ignite Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/314a.jpg" class="product-image img-fluid" alt="Drift Men Graphic Oversized Printed T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Drift Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/350a.jpg" class="product-image img-fluid" alt="Rampage Men Premium Oversized Terry T-Shirt">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Rampage Men Premium Oversized Terry T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,999</span>
+                            <span class="text-danger ms-2">₹999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 4 -->
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/1_f493ca15-0cc9-4d7d-9c1f-5ec71729f2cf.jpg" class="product-image img-fluid" alt="Men Cargo Pants - Olive">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Gear up Mens Fluidic Oversized Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,999</span>
+                            <span class="text-danger ms-2">₹1,499</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/517_5b2e2b6d-d886-48e7-ac9e-8b5b35618793.jpg" class="product-image img-fluid" alt="Men Hoodie - Black">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>ROADSTER Men Graphic Printed Oversized T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,499</span>
+                            <span class="text-danger ms-2">₹1,249</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/360a.jpg" class="product-image img-fluid" alt="Men T-Shirt - White">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Street Beast Men Graphic Oversized Printed T-shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,499</span>
+                            <span class="text-danger ms-2">₹749</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/412_44249aad-f1af-469b-99f8-2d3f98e3a585.jpg" class="product-image img-fluid" alt="Men Joggers - Grey">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Retro sport Men Graphic Oversized Printed T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,199</span>
+                            <span class="text-danger ms-2">₹1,099</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 5 -->
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/55_eca76ea2-3145-408f-a91d-c5bde5056b82.jpg" class="product-image img-fluid" alt="Men Jacket - Navy">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>ProTek Ultra-Premium Black Cargo Pants</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹3,999</span>
+                            <span class="text-danger ms-2">₹1,999</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/44_5754f57d-3209-47db-8416-85dcaab0f7fc.jpg" class="product-image img-fluid" alt="Men Shorts - Black">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>ProTek Ultra-Premium White Cargo Pants</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹1,799</span>
+                            <span class="text-danger ms-2">₹899</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/462_c44190bc-2558-4e61-9087-e373cae59671.jpg" class="product-image img-fluid" alt="Men Cap - Grey">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>Roadster Men Graphic Printed Oversized T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹999</span>
+                            <span class="text-danger ms-2">₹499</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="Images/497_68835a6f-6e42-4fb8-bc2a-946db92bcebf.jpg" class="product-image img-fluid" alt="Men Sweatshirt - Red">
+                        <span class="position-absolute top-0 end-0 bg-black text-white text-xs px-2 py-1">Sale</span>
+                        <button class="buy-now-btn">Buy Now</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p>SKYLINE Men Graphic Printed Oversized T-Shirt</p>
+                        <div>
+                            <span class="text-decoration-line-through text-muted">₹2,799</span>
+                            <span class="text-danger ms-2">₹1,399</span>
+                            <span class="text-danger ms-2">Save 50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white">
+        <div class="container py-4">
+            <div class="row g-3">
+                <!-- Company Info -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h5 class="text-uppercase mb-3">Pronk</h5>
+                    <p class="small mb-2">
+                        Elevate your style with PRONK. Discover oversized tees, premium
+                        streetwear, and more.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-uppercase mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none small">Home</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Men</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Women</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Oversized</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Store Credits</a></li>
+                    </ul>
+                </div>
+                <!-- Support -->
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-uppercase mb-3">Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white text-decoration-none small">Contact Us</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Returns</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">Track Order</a></li>
+                        <li><a href="#" class="text-white text-decoration-none small">FAQs</a></li>
+                    </ul>
+                </div>
+                <!-- Newsletter -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <h5 class="text-uppercase mb-3">Newsletter</h5>
+                    <p class="small mb-2">Subscribe for exclusive offers.</p>
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required />
+                            <button class="btn btn-outline-light" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="text-center mt-3 border-top pt-3">
+                <p class="small mb-0">© 2025 PRONK. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
